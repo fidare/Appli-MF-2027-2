@@ -106,7 +106,9 @@ function action(promesse, msg) {
 function qById(id) { return A.d.questions.filter(function (q) { return q.id === Number(id); })[0]; }
 function themeById(id) { return A.d.themes.filter(function (t) { return t.id === id; })[0]; }
 function scoreMax() { return A.d.questions.reduce(function (s, q) { return s + Number(q.points); }, 0); }
-function bonneReponse(q) { return q.type === "qcm" ? (q.options[q.bonne_option] || "?") : (q.acceptees[0] || "?"); }
+function bonneReponse(q) {
+  return q.type === "qcm" ? [q.options[q.bonne_option] || "?"].concat(q.acceptees).join(" / ") : (q.acceptees[0] || "?");
+}
 
 function render() {
   var app = document.getElementById("app"), nav = document.getElementById("nav");
@@ -288,7 +290,7 @@ function vueQuestions() {
     + "<li><b>Type</b> : <code>QCM</code>, <code>LIBRE</code> ou <code>INTRO</code> (texte d'introduction du thème ; sans thème, introduction du quiz).</li>"
     + "<li><b>Question</b> (ou le texte d'introduction).</li>"
     + "<li><b>Options</b> (QCM) séparées par <code>|</code>.</li>"
-    + "<li><b>Bonne réponse</b> : QCM, le texte de l'option ou son numéro (1, 2…). LIBRE, toutes les réponses acceptées séparées par <code>|</code>.</li>"
+    + "<li><b>Bonne réponse</b> : QCM, le texte de l'option ou son numéro (1, 2…) ; si plusieurs options sont justes, sépare-les par <code>|</code>. LIBRE, toutes les réponses acceptées séparées par <code>|</code>.</li>"
     + "<li><b>Points</b> : 1 si vide.</li></ol><pre>" + esc(MODELE) + "</pre>"
     + "<p>La première ligne peut être un en-tête (elle est ignorée si elle commence par « Thème »).</p></details>";
   if (A.apercu) h += vueApercu();
@@ -320,7 +322,7 @@ function vueQuestions() {
 
 function ficheQuestion(q, n) {
   var rep = q.type === "qcm"
-    ? q.options.map(function (o, i) { return i === q.bonne_option ? '<b class="gold">' + esc(o) + "</b>" : esc(o); }).join(" · ")
+    ? q.options.map(function (o, i) { return i === q.bonne_option || q.acceptees.indexOf(o) >= 0 ? '<b class="gold">' + esc(o) + "</b>" : esc(o); }).join(" · ")
     : '<b class="gold">' + esc(q.acceptees.join(" · ")) + "</b>"
       + (q.validees.length ? ' <span class="muted">+ validées : ' + esc(q.validees.join(" · ")) + "</span>" : "");
   return '<div class="row sb"><span class="eyebrow">Q' + n + " · " + (q.type === "qcm" ? "QCM" : "Libre") + " · " + pluriel(q.points, "pt") + "</span>"
@@ -393,11 +395,19 @@ function analyser(txt) {
     if (type === "qcm") {
       var options = opt.split("|").map(function (x) { return x.trim(); }).filter(Boolean);
       if (options.length < 2) { res.erreurs.push("Ligne " + num + " : un QCM demande au moins 2 options séparées par |."); return; }
-      var idx = -1;
-      if (/^\d+$/.test(bonne) && Number(bonne) >= 1 && Number(bonne) <= options.length && !options.some(function (o) { return o === bonne; })) idx = Number(bonne) - 1;
-      else options.forEach(function (o, k) { if (idx < 0 && norm(o) === norm(bonne)) idx = k; });
-      if (idx < 0) { res.erreurs.push("Ligne " + num + " : bonne réponse « " + bonne + " » introuvable dans les options."); return; }
-      q.type = "qcm"; q.options = options; q.bonne_option = idx; q.acceptees = [];
+      // Plusieurs bonnes options possibles, séparées par | : la première
+      // est la bonne réponse affichée, les autres comptent juste aussi.
+      var bonnes = [], introuvable = null;
+      bonne.split("|").map(function (x) { return x.trim(); }).filter(Boolean).forEach(function (b) {
+        var idx = -1;
+        if (/^\d+$/.test(b) && Number(b) >= 1 && Number(b) <= options.length && !options.some(function (o) { return o === b; })) idx = Number(b) - 1;
+        else options.forEach(function (o, k) { if (idx < 0 && norm(o) === norm(b)) idx = k; });
+        if (idx < 0) introuvable = introuvable || b;
+        else if (bonnes.indexOf(idx) < 0) bonnes.push(idx);
+      });
+      if (introuvable !== null || !bonnes.length) { res.erreurs.push("Ligne " + num + " : bonne réponse « " + (introuvable || bonne) + " » introuvable dans les options."); return; }
+      q.type = "qcm"; q.options = options; q.bonne_option = bonnes[0];
+      q.acceptees = bonnes.slice(1).map(function (k) { return options[k]; });
     } else if (type === "libre" || type === "texte" || type === "ouverte" || type === "reponse libre") {
       var acc = bonne.split("|").map(function (x) { return x.trim(); }).filter(Boolean);
       if (!acc.length) { res.erreurs.push("Ligne " + num + " : aucune réponse acceptée."); return; }

@@ -211,9 +211,12 @@ create or replace function public.qz_eval(q public.qz_questions, rep text) retur
 language plpgsql stable set search_path = public as $$
 begin
   if public.qz_norm(rep) = '' then return false; end if;
+  -- QCM : la bonne option, ou une autre option déclarée juste elle aussi
+  -- (rangée dans « acceptees » quand plusieurs options sont bonnes).
   if q.type = 'qcm' then
-    return q.bonne_option is not null
-      and public.qz_norm(rep) = public.qz_norm(q.options[q.bonne_option + 1]);
+    return (q.bonne_option is not null
+            and public.qz_norm(rep) = public.qz_norm(q.options[q.bonne_option + 1]))
+      or exists (select 1 from unnest(q.acceptees) x where public.qz_norm(x) = public.qz_norm(rep));
   end if;
   return exists (
     select 1 from unnest(q.acceptees || coalesce((select array_agg(v.reponse) from qz_validations v
@@ -291,7 +294,9 @@ language sql stable security definer set search_path = public as $$
     'correct', coalesce(r.force, r.auto_correct, false),
     'points', q.points,
     'obtenus', case when coalesce(r.force, r.auto_correct, false) then q.points else 0 end,
-    'bonne', case when q.type = 'qcm' then q.options[q.bonne_option + 1] else q.acceptees[1] end
+    'bonne', case when q.type = 'qcm'
+                  then concat_ws(' / ', q.options[q.bonne_option + 1], nullif(array_to_string(q.acceptees, ' / '), ''))
+                  else q.acceptees[1] end
   ) order by t.ordre, t.id, q.ordre, q.id), '[]'::jsonb)
   from qz_questions q join qz_themes t on t.id = q.theme_id
   left join qz_reponses r on r.question_id = q.id and r.participation_id = p_pid;
