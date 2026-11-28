@@ -67,6 +67,10 @@ create table if not exists public.qz_questions (
 
 -- Types de question : qcm (une option), multi (cases à cocher : il faut
 -- cocher exactement les bonnes options, rangées dans « acceptees »), libre.
+-- Réponse exacte (réponse libre) : sans tolérance aux fautes, seuls les
+-- majuscules, accents, ponctuation et espaces sont ignorés. Pour les
+-- questions où une lettre change le sens (conjugaison, accord…).
+alter table public.qz_questions add column if not exists exacte boolean not null default false;
 alter table public.qz_questions drop constraint if exists qz_questions_type_check;
 alter table public.qz_questions add constraint qz_questions_type_check check (type in ('qcm', 'multi', 'libre'));
 
@@ -235,7 +239,10 @@ begin
   return exists (
     select 1 from unnest(q.acceptees || coalesce((select array_agg(v.reponse) from qz_validations v
                                                   where v.question_id = q.id and v.accepte), '{}')) x
-    where public.qz_match(rep, x)
+    where case when q.exacte
+               then public.qz_norm(rep) = public.qz_norm(x)
+                 or replace(public.qz_norm(rep), ' ', '') = replace(public.qz_norm(x), ' ', '')
+               else public.qz_match(rep, x) end
   );
 end $$;
 
@@ -472,7 +479,7 @@ begin
     'questions', coalesce((select jsonb_agg(jsonb_build_object(
                  'id', q.id, 'theme_id', q.theme_id, 'type', q.type, 'enonce', q.enonce,
                  'options', to_jsonb(q.options), 'bonne_option', q.bonne_option,
-                 'acceptees', to_jsonb(q.acceptees), 'points', q.points,
+                 'acceptees', to_jsonb(q.acceptees), 'points', q.points, 'exacte', q.exacte,
                  'validees', coalesce((select jsonb_agg(v.reponse order by v.id) from qz_validations v
                                        where v.question_id = q.id and v.accepte), '[]'::jsonb))
                order by t.ordre, t.id, q.ordre, q.id)
@@ -634,12 +641,13 @@ begin
     select coalesce(max(ordre), 0) into v_ordre from qz_questions where theme_id = v_tid;
     for qu in select value from jsonb_array_elements(coalesce(th->'questions', '[]'::jsonb)) loop
       v_ordre := v_ordre + 1;
-      insert into qz_questions (theme_id, ordre, type, enonce, options, bonne_option, acceptees, points)
+      insert into qz_questions (theme_id, ordre, type, enonce, options, bonne_option, acceptees, points, exacte)
       values (v_tid, v_ordre, qu->>'type', qu->>'enonce',
               coalesce(array(select jsonb_array_elements_text(qu->'options')), '{}'),
               (qu->>'bonne_option')::int,
               coalesce(array(select jsonb_array_elements_text(qu->'acceptees')), '{}'),
-              coalesce((qu->>'points')::numeric, 1));
+              coalesce((qu->>'points')::numeric, 1),
+              coalesce((qu->>'exacte')::boolean, false));
       v_n := v_n + 1;
     end loop;
     v_tid := null;
@@ -658,7 +666,8 @@ begin
     options = coalesce(array(select jsonb_array_elements_text(p->'options')), options),
     bonne_option = case when p ? 'bonne_option' then (p->>'bonne_option')::int else bonne_option end,
     acceptees = coalesce(array(select jsonb_array_elements_text(p->'acceptees')), acceptees),
-    points = coalesce((p->>'points')::numeric, points)
+    points = coalesce((p->>'points')::numeric, points),
+    exacte = coalesce((p->>'exacte')::boolean, exacte)
   where id = p_id;
   perform qz_recalc_question(p_id);
 end $$;

@@ -2,7 +2,7 @@
 ;INTRO;Le test officiel de culture générale passé par les 31 candidates à Miss France 2027 lors de leur voyage de préparation à Saint-Martin (questions publiées par TF1). Une page par thème, les questions BONUS rapportent un point de plus. À vos crayons !;;;
 Actualités;INTRO;11 questions.;;;
 Actualités;QCM;Lors des élections de mi-mandat de novembre 2026 aux États-Unis, quel parti a remporté la majorité des sièges à la Chambre des représentants ?;Le Parti républicain|Le Parti libertarien|Le Parti démocrate|Le Parti vert;3;1
-Actualités;LIBRE;BONUS : À quelle date célèbre-t-on la fête nationale aux États-Unis ?;;4 juillet|le 4 juillet|4 juillet 1776|July 4th|4th of July|Independence Day;1
+Actualités;LIBRE;BONUS : À quelle date célèbre-t-on la fête nationale aux États-Unis ?;;4 juillet|le 4 juillet|04 juillet|le 04 juillet|4/07|04/07|4 juillet 1776|July 4th|4th of July|July 4|Independence Day;1
 Actualités;QCM;Pourquoi Emmanuel Macron ne peut-il pas se présenter à l’élection présidentielle de 2027 ?;Parce qu'il faut avoir moins de 50 ans|Parce que la Constitution limite à deux les mandats consécutifs|Parce qu'un ancien président doit attendre dix ans avant de se représenter|Parce que le président est désormais élu par le Parlement;2;1
 Actualités;QCM;Dans quel département de Nouvelle-Aquitaine un incendie exceptionnel a-t-il parcouru environ 42 000 hectares durant l'été 2026 ?;La Dordogne|La Corrèze|La Charente|La Gironde;4;1
 Actualités;QCM;Comment s’appelait la mission spatiale de Sophie Adenot en 2026 ?;Artemis|Epsilon|Odysseus|Spoutnik;2;1
@@ -10,7 +10,7 @@ Actualités;QCM;Quel anniversaire a été commémoré en France le 14 juillet 20
 Actualités;QCM;Qui est le nouveau directeur de la Star Academy ?;Michael Goldman|Mosimann|Nikos|Florent Pagny;2;1
 Actualités;QCM;Quelle footballeuse a remporté le Ballon d'Or féminin 2026 ?;Aitana Bonmatí|Sam Kerr|Ada Hegerberg|Alexia Putellas;4;1
 Actualités;MULTI;Dans quels pays s’est déroulée la Coupe du monde de football 2026 ?;États-Unis|Canada|Espagne|Mexique;1|2|4;1
-Actualités;LIBRE;BONUS : Quel pays l’a remportée ?;;Espagne|l'Espagne|la Roja;1
+Actualités;LIBRE;BONUS : Quel pays a remporté la Coupe du monde de football 2026 ?;;Espagne|l'Espagne|la Roja;1
 Actualités;QCM;Quelle artiste a remporté quatre trophées aux Victoires de la musique 2026 ?;Helena|Charlotte Cardin|Theodora|Santa;3;1
 Actualités;QCM;Quel artiste détient, après l’édition 2026, le record du nombre total de trophées remportés depuis la création des NRJ Music Awards ?;Gims|M. Pokora|David Guetta|Kendji Girac;2;1
 Actualités;QCM;Quel magazine de télévision, partenaire officiel de Miss France fête ses 40 ans en 2026 ?;Télé 7 Jours|Télé-Loisirs|Télé Star|Paris Match;2;1
@@ -28,10 +28,10 @@ Arts;QCM;Quelle actrice interprète Mercredi Addams dans la série Mercredi ?;Ze
 Arts;QCM;Quel acteur de la série Stranger Things connaît également un grand succès dans la musique sous le nom de Djo ?;Finn Wolfhard|Charlie Heaton|Noah Schnapp|Joe Keery;4;1
 Arts;QCM;À quel compositeur doit-on Les Quatre Saisons ?;Mozart|Beethoven|Vivaldi|Chopin;3;1
 Arts;QCM;Frida Kahlo était originaire de quel pays ?;Espagne|Mexique|Argentine|Chili;2;1
-Arts;LIBRE;BONUS : Dans quelle discipline artistique s’est-elle principalement illustrée ?;;La peinture|peinture|peintre|peintre;1
+Arts;LIBRE;BONUS : Dans quelle discipline artistique Frida Kahlo s'est-elle principalement illustrée ?;;La peinture|peinture|peintre|en peinture|les autoportraits;1
 Arts;QCM;Claude Monet est l’une des grandes figures de quel mouvement artistique pictural ?;Le cubisme|Le pop art|Le surréalisme|L’impressionnisme;4;1
 Arts;QCM;Dans Les Misérables, pour quelle raison Jean Valjean est-il initialement condamné au bagne ?;Il a participé à une révolte contre le roi.|Il a volé un pain pour nourrir des enfants.|Il a été accusé d'un meurtre qu'il n'a pas commis.|Il a tenté de voler la couronne de France.;2;1
-Arts;LIBRE;BONUS : Quel écrivain est l’auteur de ce roman ?;;Victor Hugo|Hugo;1
+Arts;LIBRE;BONUS : Quel écrivain est l'auteur des Misérables ?;;Victor Hugo|Hugo;1
 Mode et histoire du vêtement;INTRO;4 questions (la question en images sur les silhouettes n'est pas reprise).;;;
 Mode et histoire du vêtement;QCM;À la fin du XIXe siècle, quelle activité a particulièrement contribué à faire accepter le port de la culotte bouffante et du pantalon chez les femmes ?;La danse classique|La bicyclette|L'escrime|Le théâtre;2;1
 Mode et histoire du vêtement;QCM;À quoi servait à l'origine la toute petite poche située à l'avant d'un jean Levi's, dont la première version a été créée en 1873 ?;À ranger une montre de poche|À conserver une pièce pour le téléphone|À ranger un ticket de train|À transporter une miniature de parfum;1;1
@@ -39,15 +39,15 @@ Mode et histoire du vêtement;QCM;Quel couturier a popularisé le smoking fémin
 Mode et histoire du vêtement;QCM;Matthieu Blazy dirige aujourd’hui la création de quelle maison ?;Chanel|Dior|Balmain|Zara;1;1
 Histoire et citoyenneté;INTRO;10 questions.;;;
 Histoire et citoyenneté;QCM;Quel roi est associé à la Révolution française ?;Louis XIV|Louis XV|Louis XVI|Louis XVIII;3;1
-Histoire et citoyenneté;LIBRE;BONUS : et la reine?;;Marie-Antoinette|Marie Antoinette|Marie-Antoinette d'Autriche;1
+Histoire et citoyenneté;LIBRE;BONUS : Quelle reine est associée à la Révolution française ?;;Marie-Antoinette|Marie Antoinette|Marie-Antoinette d'Autriche|la reine Marie-Antoinette;1
 Histoire et citoyenneté;QCM;En 1791, quelle femme rédige la Déclaration des droits de la femme et de la citoyenne ?;Simone Veil|Louise Michel|Olympe de Gouges|Simone de Beauvoir;3;1
 Histoire et citoyenneté;QCM;Quel monument était flambant neuf à l’Exposition universelle de Paris en 1889 ?;L’Arc de Triomphe|Le Sacré-Cœur|La pyramide du Louvre|La tour Eiffel;4;1
-Histoire et citoyenneté;LIBRE;BONUS : Quel est le nom de l’ingénieur qui a donné son nom à ce monument ?;;Gustave Eiffel|Eiffel;1
+Histoire et citoyenneté;LIBRE;BONUS : Quel ingénieur a donné son nom au monument inauguré pour l'Exposition universelle de 1889 ?;;Gustave Eiffel|Eiffel|Monsieur Eiffel;1
 Histoire et citoyenneté;QCM;Le 18 juin 1940, le général de Gaulle a lancé son célèbre appel depuis…;Alger|Londres|Paris|Washington;2;1
 Histoire et citoyenneté;QCM;Selon l'article 1er de la Constitution française, comment la République française est-elle définie ?;Une République fédérale, laïque et monarchique|Une République fédérale, démocratique et sociale|Une République indivisible, laïque, démocratique et sociale|Une République indivisible, monarchique et sociale;3;1
 Histoire et citoyenneté;QCM;Lequel de ces événements a eu lieu en premier ?;Mai 68|Les premiers pas de l’Homme sur la Lune|La chute du mur de Berlin|La mise en circulation de l’euro;1;1
 Histoire et citoyenneté;QCM;Quel grand conflit mondial a pris fin en 1918 ?;La guerre de Cent Ans|La guerre froide|La Première Guerre mondiale|La Seconde Guerre mondiale;3;1
-Histoire et citoyenneté;LIBRE;BONUS : Et en quelle année a-t-il commencé ?;;1914;1
+Histoire et citoyenneté;LIBRE;BONUS : En quelle année a commencé le grand conflit mondial qui a pris fin en 1918 ?;;1914|en 1914;1
 Histoire et citoyenneté;QCM;Lorsque les médias annoncent qu’une réunion a lieu « à Matignon », qui travaille normalement dans ce bâtiment ?;Le président de la République|Le Premier ministre|Le président de l’Assemblée nationale|Le ministre de la Justice;2;1
 Histoire et citoyenneté;QCM;En France, si le président de la République démissionne, qui assure provisoirement ses fonctions ?;Le Premier ministre|Le président de l’Assemblée nationale|Le président du Sénat|Le ministre de l’Intérieur;3;1
 Histoire et citoyenneté;QCM;Combien d'étoiles compte le drapeau de l'Union européenne ?;12|21|27|32;1;1
@@ -56,10 +56,10 @@ France et régions;QCM;Avec quel pays la France partage-t-elle sa plus longue fr
 France et régions;QCM;Grâce à ses territoires ultramarins, la France est présente dans combien des trois océans : Atlantique, Indien et Pacifique ?;Un seul|Deux|Trois|Aucun;3;1
 France et régions;QCM;Laquelle de ces traditions françaises est inscrite au patrimoine culturel immatériel de l’UNESCO ?;Le repas gastronomique des Français|La galette des rois|La chasse aux œufs de Pâques|Le réveillon du Nouvel An;1;1
 France et régions;QCM;Comment s'appelle la danse traditionnelle tahitienne, notamment mise à l'honneur lors du Heiva i Tahiti ?;Le haka|Le 'ori Tahiti|Le maloya|Le séga;2;1
-France et régions;LIBRE;BONUS : Dans quel océan se trouve Tahiti ?;;Pacifique|océan Pacifique|l'océan Pacifique|Pacific;1
+France et régions;LIBRE;BONUS : Dans quel océan se trouve Tahiti ?;;Pacifique|océan Pacifique|l'océan Pacifique|le Pacifique|dans le Pacifique|dans l'océan Pacifique|Pacifique Sud|le Pacifique Sud|Pacific;1
 Histoire des Miss;INTRO;3 questions.;;;
 Histoire des Miss;QCM;Quelle Miss France a été la première élue lors d'une élection retransmise en direct à la télévision ?;Sophie Thalmann|Nathalie Marquay|Linda Hardy|Mareva Galanter;2;1
-Histoire des Miss;LIBRE;BONUS : Cette miss a été sacrée Miss France de quelle année ?;;1987|Miss France 1987;1
+Histoire des Miss;LIBRE;BONUS : La première Miss France élue en direct à la télévision a été sacrée Miss France de quelle année ?;;1987|en 1987|Miss France 1987;1
 Histoire des Miss;QCM;En quelle année le concours Miss World a-t-il été créé ?;1945|1951|1962|1970;2;1
 Histoire des Miss;MULTI;Qui a été sacrée Miss France au Futuroscope ?;Rachel Legrain-Trapani|Patricia Spehar|Angélique Angarni-Filopon|Malika Ménard;1|2|3;1
 Sciences;INTRO;6 questions.;;;
@@ -83,21 +83,21 @@ Anglais;INTRO;"A Summer Abroad
 When Emma turned eighteen, she (1) ___ (to decide) to spend a month in Ireland. She (2) ___ (never / to fly) on her own before, so she felt excited but also a little worried. At first, everyday conversations (3) ___ (to be) difficult. Emma was not used to speaking English all day, even though she had studied the language (4) ___ she was twelve. One afternoon, while she (5) ___ (to walk) through a small town, she got lost. A woman who worked in a bookshop helped her find her way and invited her to a local music festival. There, Emma (6) ___ (to meet) people from several countries. By the end of the evening, she had made new (7) ___ and felt much more confident. Back home, Emma realised that the best part of her (8) ___ had not been the places she visited. It was discovering that she could manage unfamiliar situations. She now tells her friends that leaving their comfort zone can be difficult, but rewarding.
 
 Complete gaps 1 to 8 with the correct word or verb form (verb in brackets: use the correct tense or form; other gaps: one suitable word). Then answer the last two questions.";;;
-Anglais;LIBRE;Gap (1) : When Emma turned eighteen, she ___ (to decide) to spend a month in Ireland.;;decided;1
-Anglais;LIBRE;Gap (2) : She ___ (never / to fly) on her own before.;;had never flown|had not flown|hadn't flown|hadn't ever flown|had never ever flown;1
-Anglais;LIBRE;Gap (3) : At first, everyday conversations ___ (to be) difficult.;;were;1
-Anglais;LIBRE;Gap (4) : …even though she had studied the language ___ she was twelve.;;since;1
-Anglais;LIBRE;Gap (5) : One afternoon, while she ___ (to walk) through a small town, she got lost.;;was walking|walked;1
-Anglais;LIBRE;Gap (6) : There, Emma ___ (to meet) people from several countries.;;met;1
-Anglais;LIBRE;Gap (7) : By the end of the evening, she had made new ___ and felt much more confident.;;friends|acquaintances|contacts|connections|memories;1
-Anglais;LIBRE;Gap (8) : …the best part of her ___ had not been the places she visited.;;trip|stay|journey|experience|holiday|adventure|visit;1
+Anglais;EXACTE;Gap (1) : When Emma turned eighteen, she ___ (to decide) to spend a month in Ireland.;;decided;1
+Anglais;EXACTE;Gap (2) : She ___ (never / to fly) on her own before.;;had never flown|had not flown|hadn't flown|hadn't ever flown|had never ever flown;1
+Anglais;EXACTE;Gap (3) : At first, everyday conversations ___ (to be) difficult.;;were;1
+Anglais;EXACTE;Gap (4) : …even though she had studied the language ___ she was twelve.;;since;1
+Anglais;EXACTE;Gap (5) : One afternoon, while she ___ (to walk) through a small town, she got lost.;;was walking|walked;1
+Anglais;EXACTE;Gap (6) : There, Emma ___ (to meet) people from several countries.;;met;1
+Anglais;EXACTE;Gap (7) : By the end of the evening, she had made new ___ and felt much more confident.;;friends|acquaintances|contacts|connections|memories;1
+Anglais;EXACTE;Gap (8) : …the best part of her ___ had not been the places she visited.;;trip|stay|journey|experience|holiday|adventure|visit;1
 Anglais;QCM;What helped Emma become more confident?;Avoiding conversations with strangers|Meeting people and dealing with an unexpected situation|Studying English only from books|Travelling with her family;2;1
 Anglais;QCM;What is the main message of the text?;Travelling is enjoyable only when everything goes as planned.|Learning a language is impossible without living abroad.|New experiences can help people become more independent.|Visiting famous places is the most important part of a trip.;3;1
 Logique;INTRO;7 énigmes, réponds en toutes lettres ou en chiffres (les énigmes à dessiner ne sont pas reprises).;;;
-Logique;LIBRE;Un berger possède 17 moutons. Tous sauf 9 s'enfuient. Combien lui en reste-t-il ?;;9|neuf|9 moutons|neuf moutons;1
+Logique;LIBRE;Un berger possède 17 moutons. Tous sauf 9 s'enfuient. Combien lui en reste-t-il ?;;9|neuf|9 moutons|neuf moutons|il en reste 9|il lui en reste 9;1
 Logique;LIBRE;Dans une course, vous dépassez la personne qui est deuxième. À quelle place êtes-vous désormais ?;;Deuxième|2e|2ème|2eme|second|seconde|2|deuxieme place|2e place|la deuxième place|la deuxième;1
-Logique;LIBRE;Dans une voiture, il y a 2 pères, 2 fils, 1 grand-père et 1 petit-fils. Combien y a-t-il de personnes dans la voiture ?;;3|trois|3 personnes|trois personnes;1
-Logique;LIBRE;5 machines fabriquent 5 objets en 5 minutes. Combien faut-il de temps à 100 machines identiques pour fabriquer 100 objets ?;;5 minutes|cinq minutes|5 min|5|cinq|5mn;1
+Logique;LIBRE;Dans une voiture, il y a 2 pères, 2 fils, 1 grand-père et 1 petit-fils. Combien y a-t-il de personnes dans la voiture ?;;3|trois|3 personnes|trois personnes|3 hommes|trois hommes;1
+Logique;LIBRE;5 machines fabriquent 5 objets en 5 minutes. Combien faut-il de temps à 100 machines identiques pour fabriquer 100 objets ?;;5 minutes|cinq minutes|5 min|5|cinq|5mn|5 mn|toujours 5 minutes;1
 Logique;LIBRE;Deux pièces totalisent 30 centimes. L'une des deux n'est pas une pièce de 10 centimes. Quelles sont ces deux pièces ?;;10 centimes et 20 centimes|20 centimes et 10 centimes|10 et 20 centimes|20 et 10 centimes|10 et 20|20 et 10|une pièce de 10 et une pièce de 20|une pièce de 20 et une pièce de 10|10 cts et 20 cts|20 cts et 10 cts|0,10 et 0,20|0,20 et 0,10;1
 Logique;LIBRE;Quel nombre complète logiquement cette suite : 100 – 200 – 50 – 100 – 25 – ?;;50|cinquante;1
-Logique;LIBRE;Une horloge indique successivement 3 h 00, puis 4 h 20, puis 5 h 40. Quelle heure indiquera la suivante ?;;7 h|7h|7h00|7 h 00|7 heures|sept heures|19 h|19h|19h00|19 heures|7;1
+Logique;LIBRE;Une horloge indique successivement 3 h 00, puis 4 h 20, puis 5 h 40. Quelle heure indiquera la suivante ?;;7 h|7h|7h00|7 h 00|7:00|7 heures|sept heures|19 h|19h|19h00|19:00|19 heures|7;1

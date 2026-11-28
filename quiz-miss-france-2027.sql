@@ -21,6 +21,7 @@ declare
 ],
 "bonne_option": 2,
 "acceptees": [],
+"exacte": false,
 "enonce": "Lors des élections de mi-mandat de novembre 2026 aux États-Unis, quel parti a remporté la majorité des sièges à la Chambre des représentants ?",
 "points": 1.0
 },
@@ -31,11 +32,17 @@ declare
 "acceptees": [
 "4 juillet",
 "le 4 juillet",
+"04 juillet",
+"le 04 juillet",
+"4/07",
+"04/07",
 "4 juillet 1776",
 "July 4th",
 "4th of July",
+"July 4",
 "Independence Day"
 ],
+"exacte": false,
 "enonce": "BONUS : À quelle date célèbre-t-on la fête nationale aux États-Unis ?",
 "points": 1.0
 },
@@ -49,6 +56,7 @@ declare
 ],
 "bonne_option": 1,
 "acceptees": [],
+"exacte": false,
 "enonce": "Pourquoi Emmanuel Macron ne peut-il pas se présenter à l’élection présidentielle de 2027 ?",
 "points": 1.0
 },
@@ -62,6 +70,7 @@ declare
 ],
 "bonne_option": 3,
 "acceptees": [],
+"exacte": false,
 "enonce": "Dans quel département de Nouvelle-Aquitaine un incendie exceptionnel a-t-il parcouru environ 42 000 hectares durant l'été 2026 ?",
 "points": 1.0
 },
@@ -75,6 +84,7 @@ declare
 ],
 "bonne_option": 1,
 "acceptees": [],
+"exacte": false,
 "enonce": "Comment s’appelait la mission spatiale de Sophie Adenot en 2026 ?",
 "points": 1.0
 },
@@ -88,6 +98,7 @@ declare
 ],
 "bonne_option": 1,
 "acceptees": [],
+"exacte": false,
 "enonce": "Quel anniversaire a été commémoré en France le 14 juillet 2026, en hommage aux victimes d’un attentat terroriste ?",
 "points": 1.0
 },
@@ -101,6 +112,7 @@ declare
 ],
 "bonne_option": 1,
 "acceptees": [],
+"exacte": false,
 "enonce": "Qui est le nouveau directeur de la Star Academy ?",
 "points": 1.0
 },
@@ -114,6 +126,7 @@ declare
 ],
 "bonne_option": 3,
 "acceptees": [],
+"exacte": false,
 "enonce": "Quelle footballeuse a remporté le Ballon d'Or féminin 2026 ?",
 "points": 1.0
 },
@@ -131,6 +144,7 @@ declare
 "Canada",
 "Mexique"
 ],
+"exacte": false,
 "enonce": "Dans quels pays s’est déroulée la Coupe du monde de football 2026 ?",
 "points": 1.0
 },
@@ -143,7 +157,8 @@ declare
 "l'Espagne",
 "la Roja"
 ],
-"enonce": "BONUS : Quel pays l’a remportée ?",
+"exacte": false,
+"enonce": "BONUS : Quel pays a remporté la Coupe du monde de football 2026 ?",
 "points": 1.0
 },
 {
@@ -156,6 +171,7 @@ declare
 ],
 "bonne_option": 2,
 "acceptees": [],
+"exacte": false,
 "enonce": "Quelle artiste a remporté quatre trophées aux Victoires de la musique 2026 ?",
 "points": 1.0
 },
@@ -169,6 +185,7 @@ declare
 ],
 "bonne_option": 1,
 "acceptees": [],
+"exacte": false,
 "enonce": "Quel artiste détient, après l’édition 2026, le record du nombre total de trophées remportés depuis la création des NRJ Music Awards ?",
 "points": 1.0
 },
@@ -182,6 +199,7 @@ declare
 ],
 "bonne_option": 1,
 "acceptees": [],
+"exacte": false,
 "enonce": "Quel magazine de télévision, partenaire officiel de Miss France fête ses 40 ans en 2026 ?",
 "points": 1.0
 }
@@ -201,6 +219,7 @@ declare
 ],
 "bonne_option": 1,
 "acceptees": [],
+"exacte": false,
 "enonce": "Le Z Event, dont l’ultime édition s’est tenue en septembre 2026, est avant tout…",
 "points": 1.0
 },
@@ -214,6 +233,7 @@ declare
 ],
 "bonne_option": 0,
 "acceptees": [],
+"exacte": false,
 "enonce": "Quelle créatrice de contenu, devenue célèbre en reproduisant des silhouettes de haute couture avec des vêtements de seconde main, a défilé pour Chanel en 2026 ?",
 "points": 1.0
 },
@@ -227,6 +247,7 @@ declare
 ],
 "bonne_option": 1,
 "acceptees": [],
+"exacte": false,
 "enonce": "En 2026, quel âge était au cœur des débats français sur la limitation de l’accès aux réseaux sociaux pour les mineurs ?",
 "points": 1.0
 },
@@ -240,6 +261,7 @@ declare
 ],
 "bonne_option": 0,
 "acceptees": [],
+"exacte": false,
 "enonce": "Quel numéro national peut être contacté en France pour obtenir de l'aide face au cyberharcèlement ?",
 "points": 1.0
 },
@@ -253,6 +275,7 @@ declare
 ],
 "bonne_option": 3,
 "acceptees": [],
+"exacte": false,
 "enonce": "Un « deepfake » est…",
 "points": 1.0
 },
@@ -265,6 +288,7 @@ declare
 "l'intelligence artificielle",
 "Artificial intelligence"
 ],
+"exacte": false,
 "enonce": "BONUS : Que signifient les initiales IA ?",
 "points": 1.0
 }
@@ -284,6 +308,7 @@ declare
 ],
 "bonne_option": 1,
 "acceptees": [],
+"exacte": false,
 "enonce": "Qui a créé la saga cinématographique Star Wars ?",
 "points": 1.0
 },
@@ -297,6 +322,7 @@ declare
 ],
 "bonne_option": 0,
 "acceptees": [],
+"exacte": false,
 "enonce": "Dans Le Dîner de cons, quelle passion occupe François Pignon pendant son temps libre ?",
 "points": 1.0
 },
@@ -310,6 +336,7 @@ declare
 ],
 "bonne_option": 2,
 "acceptees": [],
+"exacte": false,
 "enonce": "Quelle actrice interprète Mercredi Addams dans la série Mercredi ?",
 "points": 1.0
 },
@@ -323,6 +350,7 @@ declare
 ],
 "bonne_option": 3,
 "acceptees": [],
+"exacte": false,
 "enonce": "Quel acteur de la série Stranger Things connaît également un grand succès dans la musique sous le nom de Djo ?",
 "points": 1.0
 },
@@ -336,6 +364,7 @@ declare
 ],
 "bonne_option": 2,
 "acceptees": [],
+"exacte": false,
 "enonce": "À quel compositeur doit-on Les Quatre Saisons ?",
 "points": 1.0
 },
@@ -349,6 +378,7 @@ declare
 ],
 "bonne_option": 1,
 "acceptees": [],
+"exacte": false,
 "enonce": "Frida Kahlo était originaire de quel pays ?",
 "points": 1.0
 },
@@ -360,9 +390,11 @@ declare
 "La peinture",
 "peinture",
 "peintre",
-"peintre"
+"en peinture",
+"les autoportraits"
 ],
-"enonce": "BONUS : Dans quelle discipline artistique s’est-elle principalement illustrée ?",
+"exacte": false,
+"enonce": "BONUS : Dans quelle discipline artistique Frida Kahlo s'est-elle principalement illustrée ?",
 "points": 1.0
 },
 {
@@ -375,6 +407,7 @@ declare
 ],
 "bonne_option": 3,
 "acceptees": [],
+"exacte": false,
 "enonce": "Claude Monet est l’une des grandes figures de quel mouvement artistique pictural ?",
 "points": 1.0
 },
@@ -388,6 +421,7 @@ declare
 ],
 "bonne_option": 1,
 "acceptees": [],
+"exacte": false,
 "enonce": "Dans Les Misérables, pour quelle raison Jean Valjean est-il initialement condamné au bagne ?",
 "points": 1.0
 },
@@ -399,7 +433,8 @@ declare
 "Victor Hugo",
 "Hugo"
 ],
-"enonce": "BONUS : Quel écrivain est l’auteur de ce roman ?",
+"exacte": false,
+"enonce": "BONUS : Quel écrivain est l'auteur des Misérables ?",
 "points": 1.0
 }
 ]
@@ -418,6 +453,7 @@ declare
 ],
 "bonne_option": 1,
 "acceptees": [],
+"exacte": false,
 "enonce": "À la fin du XIXe siècle, quelle activité a particulièrement contribué à faire accepter le port de la culotte bouffante et du pantalon chez les femmes ?",
 "points": 1.0
 },
@@ -431,6 +467,7 @@ declare
 ],
 "bonne_option": 0,
 "acceptees": [],
+"exacte": false,
 "enonce": "À quoi servait à l'origine la toute petite poche située à l'avant d'un jean Levi's, dont la première version a été créée en 1873 ?",
 "points": 1.0
 },
@@ -444,6 +481,7 @@ declare
 ],
 "bonne_option": 3,
 "acceptees": [],
+"exacte": false,
 "enonce": "Quel couturier a popularisé le smoking féminin dans les années 1960 ?",
 "points": 1.0
 },
@@ -457,6 +495,7 @@ declare
 ],
 "bonne_option": 0,
 "acceptees": [],
+"exacte": false,
 "enonce": "Matthieu Blazy dirige aujourd’hui la création de quelle maison ?",
 "points": 1.0
 }
@@ -476,6 +515,7 @@ declare
 ],
 "bonne_option": 2,
 "acceptees": [],
+"exacte": false,
 "enonce": "Quel roi est associé à la Révolution française ?",
 "points": 1.0
 },
@@ -486,9 +526,11 @@ declare
 "acceptees": [
 "Marie-Antoinette",
 "Marie Antoinette",
-"Marie-Antoinette d'Autriche"
+"Marie-Antoinette d'Autriche",
+"la reine Marie-Antoinette"
 ],
-"enonce": "BONUS : et la reine?",
+"exacte": false,
+"enonce": "BONUS : Quelle reine est associée à la Révolution française ?",
 "points": 1.0
 },
 {
@@ -501,6 +543,7 @@ declare
 ],
 "bonne_option": 2,
 "acceptees": [],
+"exacte": false,
 "enonce": "En 1791, quelle femme rédige la Déclaration des droits de la femme et de la citoyenne ?",
 "points": 1.0
 },
@@ -514,6 +557,7 @@ declare
 ],
 "bonne_option": 3,
 "acceptees": [],
+"exacte": false,
 "enonce": "Quel monument était flambant neuf à l’Exposition universelle de Paris en 1889 ?",
 "points": 1.0
 },
@@ -523,9 +567,11 @@ declare
 "bonne_option": null,
 "acceptees": [
 "Gustave Eiffel",
-"Eiffel"
+"Eiffel",
+"Monsieur Eiffel"
 ],
-"enonce": "BONUS : Quel est le nom de l’ingénieur qui a donné son nom à ce monument ?",
+"exacte": false,
+"enonce": "BONUS : Quel ingénieur a donné son nom au monument inauguré pour l'Exposition universelle de 1889 ?",
 "points": 1.0
 },
 {
@@ -538,6 +584,7 @@ declare
 ],
 "bonne_option": 1,
 "acceptees": [],
+"exacte": false,
 "enonce": "Le 18 juin 1940, le général de Gaulle a lancé son célèbre appel depuis…",
 "points": 1.0
 },
@@ -551,6 +598,7 @@ declare
 ],
 "bonne_option": 2,
 "acceptees": [],
+"exacte": false,
 "enonce": "Selon l'article 1er de la Constitution française, comment la République française est-elle définie ?",
 "points": 1.0
 },
@@ -564,6 +612,7 @@ declare
 ],
 "bonne_option": 0,
 "acceptees": [],
+"exacte": false,
 "enonce": "Lequel de ces événements a eu lieu en premier ?",
 "points": 1.0
 },
@@ -577,6 +626,7 @@ declare
 ],
 "bonne_option": 2,
 "acceptees": [],
+"exacte": false,
 "enonce": "Quel grand conflit mondial a pris fin en 1918 ?",
 "points": 1.0
 },
@@ -585,9 +635,11 @@ declare
 "options": [],
 "bonne_option": null,
 "acceptees": [
-"1914"
+"1914",
+"en 1914"
 ],
-"enonce": "BONUS : Et en quelle année a-t-il commencé ?",
+"exacte": false,
+"enonce": "BONUS : En quelle année a commencé le grand conflit mondial qui a pris fin en 1918 ?",
 "points": 1.0
 },
 {
@@ -600,6 +652,7 @@ declare
 ],
 "bonne_option": 1,
 "acceptees": [],
+"exacte": false,
 "enonce": "Lorsque les médias annoncent qu’une réunion a lieu « à Matignon », qui travaille normalement dans ce bâtiment ?",
 "points": 1.0
 },
@@ -613,6 +666,7 @@ declare
 ],
 "bonne_option": 2,
 "acceptees": [],
+"exacte": false,
 "enonce": "En France, si le président de la République démissionne, qui assure provisoirement ses fonctions ?",
 "points": 1.0
 },
@@ -626,6 +680,7 @@ declare
 ],
 "bonne_option": 0,
 "acceptees": [],
+"exacte": false,
 "enonce": "Combien d'étoiles compte le drapeau de l'Union européenne ?",
 "points": 1.0
 }
@@ -645,6 +700,7 @@ declare
 ],
 "bonne_option": 3,
 "acceptees": [],
+"exacte": false,
 "enonce": "Avec quel pays la France partage-t-elle sa plus longue frontière terrestre ?",
 "points": 1.0
 },
@@ -658,6 +714,7 @@ declare
 ],
 "bonne_option": 2,
 "acceptees": [],
+"exacte": false,
 "enonce": "Grâce à ses territoires ultramarins, la France est présente dans combien des trois océans : Atlantique, Indien et Pacifique ?",
 "points": 1.0
 },
@@ -671,6 +728,7 @@ declare
 ],
 "bonne_option": 0,
 "acceptees": [],
+"exacte": false,
 "enonce": "Laquelle de ces traditions françaises est inscrite au patrimoine culturel immatériel de l’UNESCO ?",
 "points": 1.0
 },
@@ -684,6 +742,7 @@ declare
 ],
 "bonne_option": 1,
 "acceptees": [],
+"exacte": false,
 "enonce": "Comment s'appelle la danse traditionnelle tahitienne, notamment mise à l'honneur lors du Heiva i Tahiti ?",
 "points": 1.0
 },
@@ -695,8 +754,14 @@ declare
 "Pacifique",
 "océan Pacifique",
 "l'océan Pacifique",
+"le Pacifique",
+"dans le Pacifique",
+"dans l'océan Pacifique",
+"Pacifique Sud",
+"le Pacifique Sud",
 "Pacific"
 ],
+"exacte": false,
 "enonce": "BONUS : Dans quel océan se trouve Tahiti ?",
 "points": 1.0
 }
@@ -716,6 +781,7 @@ declare
 ],
 "bonne_option": 1,
 "acceptees": [],
+"exacte": false,
 "enonce": "Quelle Miss France a été la première élue lors d'une élection retransmise en direct à la télévision ?",
 "points": 1.0
 },
@@ -725,9 +791,11 @@ declare
 "bonne_option": null,
 "acceptees": [
 "1987",
+"en 1987",
 "Miss France 1987"
 ],
-"enonce": "BONUS : Cette miss a été sacrée Miss France de quelle année ?",
+"exacte": false,
+"enonce": "BONUS : La première Miss France élue en direct à la télévision a été sacrée Miss France de quelle année ?",
 "points": 1.0
 },
 {
@@ -740,6 +808,7 @@ declare
 ],
 "bonne_option": 1,
 "acceptees": [],
+"exacte": false,
 "enonce": "En quelle année le concours Miss World a-t-il été créé ?",
 "points": 1.0
 },
@@ -757,6 +826,7 @@ declare
 "Patricia Spehar",
 "Angélique Angarni-Filopon"
 ],
+"exacte": false,
 "enonce": "Qui a été sacrée Miss France au Futuroscope ?",
 "points": 1.0
 }
@@ -776,6 +846,7 @@ declare
 ],
 "bonne_option": 2,
 "acceptees": [],
+"exacte": false,
 "enonce": "Quel est le plus grand organe du corps humain ?",
 "points": 1.0
 },
@@ -789,6 +860,7 @@ declare
 ],
 "bonne_option": 1,
 "acceptees": [],
+"exacte": false,
 "enonce": "Les antibiotiques sont conçus principalement pour lutter contre…",
 "points": 1.0
 },
@@ -802,6 +874,7 @@ declare
 ],
 "bonne_option": 2,
 "acceptees": [],
+"exacte": false,
 "enonce": "Une pieuvre possède huit bras. Mais combien de cœurs a-t-elle ?",
 "points": 1.0
 },
@@ -815,6 +888,7 @@ declare
 ],
 "bonne_option": 2,
 "acceptees": [],
+"exacte": false,
 "enonce": "Le son peut-il se propager dans le vide ?",
 "points": 1.0
 },
@@ -828,6 +902,7 @@ declare
 ],
 "bonne_option": 1,
 "acceptees": [],
+"exacte": false,
 "enonce": "Lors d’un orage, pourquoi voit-on généralement l’éclair avant d’entendre le tonnerre ?",
 "points": 1.0
 },
@@ -841,6 +916,7 @@ declare
 ],
 "bonne_option": 1,
 "acceptees": [],
+"exacte": false,
 "enonce": "Un produit coûte 120 €. Après une réduction de 20 %, son prix augmente de 25 %. Quel est son prix final ?",
 "points": 1.0
 }
@@ -860,6 +936,7 @@ declare
 ],
 "bonne_option": 3,
 "acceptees": [],
+"exacte": false,
 "enonce": "Comment écrit-on 2 800 en toutes lettres ?",
 "points": 1.0
 },
@@ -873,6 +950,7 @@ declare
 ],
 "bonne_option": 1,
 "acceptees": [],
+"exacte": false,
 "enonce": "Quelle phrase est correctement écrite ?",
 "points": 1.0
 },
@@ -886,6 +964,7 @@ declare
 ],
 "bonne_option": 2,
 "acceptees": [],
+"exacte": false,
 "enonce": "Laquelle de ces phrases est correcte ?",
 "points": 1.0
 },
@@ -899,6 +978,7 @@ declare
 ],
 "bonne_option": 1,
 "acceptees": [],
+"exacte": false,
 "enonce": "Quelle expression signifie « découvrir un secret » ?",
 "points": 1.0
 },
@@ -912,6 +992,7 @@ declare
 ],
 "bonne_option": 2,
 "acceptees": [],
+"exacte": false,
 "enonce": "Que désigne le mot « coquecigrue » ?",
 "points": 1.0
 },
@@ -925,6 +1006,7 @@ declare
 ],
 "bonne_option": 3,
 "acceptees": [],
+"exacte": false,
 "enonce": "Parmi ces quatre expressions, laquelle n'est pas un pléonasme ?",
 "points": 1.0
 },
@@ -938,6 +1020,7 @@ declare
 ],
 "bonne_option": 2,
 "acceptees": [],
+"exacte": false,
 "enonce": "Lequel de ces prénoms n’est pas l’anagramme du nom d’un pays ?",
 "points": 1.0
 },
@@ -951,6 +1034,7 @@ declare
 ],
 "bonne_option": 0,
 "acceptees": [],
+"exacte": false,
 "enonce": "Quelle est la forme correcte du verbe « résoudre » à la troisième personne du pluriel du présent de l'indicatif ?",
 "points": 1.0
 }
@@ -967,6 +1051,7 @@ declare
 "acceptees": [
 "decided"
 ],
+"exacte": true,
 "enonce": "Gap (1) : When Emma turned eighteen, she ___ (to decide) to spend a month in Ireland.",
 "points": 1.0
 },
@@ -981,6 +1066,7 @@ declare
 "hadn't ever flown",
 "had never ever flown"
 ],
+"exacte": true,
 "enonce": "Gap (2) : She ___ (never / to fly) on her own before.",
 "points": 1.0
 },
@@ -991,6 +1077,7 @@ declare
 "acceptees": [
 "were"
 ],
+"exacte": true,
 "enonce": "Gap (3) : At first, everyday conversations ___ (to be) difficult.",
 "points": 1.0
 },
@@ -1001,6 +1088,7 @@ declare
 "acceptees": [
 "since"
 ],
+"exacte": true,
 "enonce": "Gap (4) : …even though she had studied the language ___ she was twelve.",
 "points": 1.0
 },
@@ -1012,6 +1100,7 @@ declare
 "was walking",
 "walked"
 ],
+"exacte": true,
 "enonce": "Gap (5) : One afternoon, while she ___ (to walk) through a small town, she got lost.",
 "points": 1.0
 },
@@ -1022,6 +1111,7 @@ declare
 "acceptees": [
 "met"
 ],
+"exacte": true,
 "enonce": "Gap (6) : There, Emma ___ (to meet) people from several countries.",
 "points": 1.0
 },
@@ -1036,6 +1126,7 @@ declare
 "connections",
 "memories"
 ],
+"exacte": true,
 "enonce": "Gap (7) : By the end of the evening, she had made new ___ and felt much more confident.",
 "points": 1.0
 },
@@ -1052,6 +1143,7 @@ declare
 "adventure",
 "visit"
 ],
+"exacte": true,
 "enonce": "Gap (8) : …the best part of her ___ had not been the places she visited.",
 "points": 1.0
 },
@@ -1065,6 +1157,7 @@ declare
 ],
 "bonne_option": 1,
 "acceptees": [],
+"exacte": false,
 "enonce": "What helped Emma become more confident?",
 "points": 1.0
 },
@@ -1078,6 +1171,7 @@ declare
 ],
 "bonne_option": 2,
 "acceptees": [],
+"exacte": false,
 "enonce": "What is the main message of the text?",
 "points": 1.0
 }
@@ -1095,8 +1189,11 @@ declare
 "9",
 "neuf",
 "9 moutons",
-"neuf moutons"
+"neuf moutons",
+"il en reste 9",
+"il lui en reste 9"
 ],
+"exacte": false,
 "enonce": "Un berger possède 17 moutons. Tous sauf 9 s'enfuient. Combien lui en reste-t-il ?",
 "points": 1.0
 },
@@ -1117,6 +1214,7 @@ declare
 "la deuxième place",
 "la deuxième"
 ],
+"exacte": false,
 "enonce": "Dans une course, vous dépassez la personne qui est deuxième. À quelle place êtes-vous désormais ?",
 "points": 1.0
 },
@@ -1128,8 +1226,11 @@ declare
 "3",
 "trois",
 "3 personnes",
-"trois personnes"
+"trois personnes",
+"3 hommes",
+"trois hommes"
 ],
+"exacte": false,
 "enonce": "Dans une voiture, il y a 2 pères, 2 fils, 1 grand-père et 1 petit-fils. Combien y a-t-il de personnes dans la voiture ?",
 "points": 1.0
 },
@@ -1143,8 +1244,11 @@ declare
 "5 min",
 "5",
 "cinq",
-"5mn"
+"5mn",
+"5 mn",
+"toujours 5 minutes"
 ],
+"exacte": false,
 "enonce": "5 machines fabriquent 5 objets en 5 minutes. Combien faut-il de temps à 100 machines identiques pour fabriquer 100 objets ?",
 "points": 1.0
 },
@@ -1166,6 +1270,7 @@ declare
 "0,10 et 0,20",
 "0,20 et 0,10"
 ],
+"exacte": false,
 "enonce": "Deux pièces totalisent 30 centimes. L'une des deux n'est pas une pièce de 10 centimes. Quelles sont ces deux pièces ?",
 "points": 1.0
 },
@@ -1177,6 +1282,7 @@ declare
 "50",
 "cinquante"
 ],
+"exacte": false,
 "enonce": "Quel nombre complète logiquement cette suite : 100 – 200 – 50 – 100 – 25 – ?",
 "points": 1.0
 },
@@ -1189,14 +1295,17 @@ declare
 "7h",
 "7h00",
 "7 h 00",
+"7:00",
 "7 heures",
 "sept heures",
 "19 h",
 "19h",
 "19h00",
+"19:00",
 "19 heures",
 "7"
 ],
+"exacte": false,
 "enonce": "Une horloge indique successivement 3 h 00, puis 4 h 20, puis 5 h 40. Quelle heure indiquera la suivante ?",
 "points": 1.0
 }
@@ -1213,12 +1322,12 @@ begin
     insert into qz_themes (titre, intro, ordre) values (th->>'titre', th->>'intro', v_t) returning id into v_tid;
     for qu in select value from jsonb_array_elements(th->'questions') loop
       v_o := v_o + 1;
-      insert into qz_questions (theme_id, ordre, type, enonce, options, bonne_option, acceptees, points)
+      insert into qz_questions (theme_id, ordre, type, enonce, options, bonne_option, acceptees, points, exacte)
       values (v_tid, v_o, qu->>'type', qu->>'enonce',
               array(select jsonb_array_elements_text(qu->'options')),
               (qu->>'bonne_option')::int,
               array(select jsonb_array_elements_text(qu->'acceptees')),
-              (qu->>'points')::numeric);
+              (qu->>'points')::numeric, (qu->>'exacte')::boolean);
     end loop;
   end loop;
   perform qz_recalc_scores();
