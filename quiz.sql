@@ -57,13 +57,18 @@ create table if not exists public.qz_questions (
   id bigint generated always as identity primary key,
   theme_id bigint not null references public.qz_themes (id) on delete cascade,
   ordre int not null default 0,
-  type text not null check (type in ('qcm', 'libre')),
+  type text not null,                     -- qcm, multi (choix multiple) ou libre
   enonce text not null,
   options text[] not null default '{}',
   bonne_option int,                       -- QCM : index (0 = 1re option)
   acceptees text[] not null default '{}', -- libre : réponses acceptées
   points numeric not null default 1 check (points >= 0)
 );
+
+-- Types de question : qcm (une option), multi (cases à cocher : il faut
+-- cocher exactement les bonnes options, rangées dans « acceptees »), libre.
+alter table public.qz_questions drop constraint if exists qz_questions_type_check;
+alter table public.qz_questions add constraint qz_questions_type_check check (type in ('qcm', 'multi', 'libre'));
 
 create table if not exists public.qz_participations (
   id bigint generated always as identity primary key,
@@ -218,6 +223,15 @@ begin
             and public.qz_norm(rep) = public.qz_norm(q.options[q.bonne_option + 1]))
       or exists (select 1 from unnest(q.acceptees) x where public.qz_norm(x) = public.qz_norm(rep));
   end if;
+  -- Choix multiple : réponse = options cochées séparées par « | », juste
+  -- seulement si c'est exactement l'ensemble des bonnes options.
+  if q.type = 'multi' then
+    return (select coalesce(array_agg(distinct public.qz_norm(x) order by public.qz_norm(x)), '{}')
+            from unnest(string_to_array(rep, '|')) x where public.qz_norm(x) <> '')
+         = (select coalesce(array_agg(distinct public.qz_norm(x) order by public.qz_norm(x)), '{}')
+            from unnest(q.acceptees) x where public.qz_norm(x) <> '')
+      and cardinality(q.acceptees) > 0;
+  end if;
   return exists (
     select 1 from unnest(q.acceptees || coalesce((select array_agg(v.reponse) from qz_validations v
                                                   where v.question_id = q.id and v.accepte), '{}')) x
@@ -277,7 +291,7 @@ language sql stable security definer set search_path = public as $$
         'questions', coalesce((
           select jsonb_agg(jsonb_build_object(
             'id', q.id, 'type', q.type, 'enonce', q.enonce,
-            'options', case when q.type = 'qcm' then to_jsonb(q.options) else '[]'::jsonb end,
+            'options', case when q.type <> 'libre' then to_jsonb(q.options) else '[]'::jsonb end,
             'points', q.points) order by q.ordre, q.id)
           from qz_questions q where q.theme_id = t.id), '[]'::jsonb)
       ) order by t.ordre, t.id)
@@ -296,6 +310,7 @@ language sql stable security definer set search_path = public as $$
     'obtenus', case when coalesce(r.force, r.auto_correct, false) then q.points else 0 end,
     'bonne', case when q.type = 'qcm'
                   then concat_ws(' / ', q.options[q.bonne_option + 1], nullif(array_to_string(q.acceptees, ' / '), ''))
+                  when q.type = 'multi' then array_to_string(q.acceptees, ' + ')
                   else q.acceptees[1] end
   ) order by t.ordre, t.id, q.ordre, q.id), '[]'::jsonb)
   from qz_questions q join qz_themes t on t.id = q.theme_id

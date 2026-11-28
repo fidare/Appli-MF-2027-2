@@ -9,7 +9,7 @@ Actualités;QCM;Comment s’appelait la mission spatiale de Sophie Adenot en 202
 Actualités;QCM;Quel anniversaire a été commémoré en France le 14 juillet 2026, en hommage aux victimes d’un attentat terroriste ?;Les cinq ans de l’attentat de Strasbourg|Les dix ans de l’attentat de Nice|Les quinze ans des attentats de Paris|Les vingt ans de l’attentat de Toulouse;2;1
 Actualités;QCM;Qui est le nouveau directeur de la Star Academy ?;Michael Goldman|Mosimann|Nikos|Florent Pagny;2;1
 Actualités;QCM;Quelle footballeuse a remporté le Ballon d'Or féminin 2026 ?;Aitana Bonmatí|Sam Kerr|Ada Hegerberg|Alexia Putellas;4;1
-Actualités;QCM;Dans lequel de ces pays s'est déroulée la Coupe du monde de football 2026 ? (Plusieurs options sont justes, une seule suffit.);États-Unis|Canada|Espagne|Mexique;1|2|4;1
+Actualités;MULTI;Dans quels pays s’est déroulée la Coupe du monde de football 2026 ?;États-Unis|Canada|Espagne|Mexique;1|2|4;1
 Actualités;LIBRE;BONUS : Quel pays l’a remportée ?;;Espagne|l'Espagne|la Roja;1
 Actualités;QCM;Quelle artiste a remporté quatre trophées aux Victoires de la musique 2026 ?;Helena|Charlotte Cardin|Theodora|Santa;3;1
 Actualités;QCM;Quel artiste détient, après l’édition 2026, le record du nombre total de trophées remportés depuis la création des NRJ Music Awards ?;Gims|M. Pokora|David Guetta|Kendji Girac;2;1
@@ -61,7 +61,7 @@ Histoire des Miss;INTRO;3 questions.;;;
 Histoire des Miss;QCM;Quelle Miss France a été la première élue lors d'une élection retransmise en direct à la télévision ?;Sophie Thalmann|Nathalie Marquay|Linda Hardy|Mareva Galanter;2;1
 Histoire des Miss;LIBRE;BONUS : Cette miss a été sacrée Miss France de quelle année ?;;1987|Miss France 1987;1
 Histoire des Miss;QCM;En quelle année le concours Miss World a-t-il été créé ?;1945|1951|1962|1970;2;1
-Histoire des Miss;QCM;Laquelle de ces Miss France a été sacrée au Futuroscope ? (Plusieurs options sont justes, une seule suffit.);Rachel Legrain-Trapani|Patricia Spehar|Angélique Angarni-Filopon|Malika Ménard;1|2|3;1
+Histoire des Miss;MULTI;Qui a été sacrée Miss France au Futuroscope ?;Rachel Legrain-Trapani|Patricia Spehar|Angélique Angarni-Filopon|Malika Ménard;1|2|3;1
 Sciences;INTRO;6 questions.;;;
 Sciences;QCM;Quel est le plus grand organe du corps humain ?;Le foie|Les poumons|La peau|L’intestin;3;1
 Sciences;QCM;Les antibiotiques sont conçus principalement pour lutter contre…;Les virus|Les bactéries|Les allergies|Les champignons uniquement;2;1
