@@ -250,12 +250,21 @@ end $$;
 -- Points QCM des joueurs de l'appli reliés : score du quiz une fois la
 -- copie envoyée et validée (ou dès l'envoi si le contrôle est désactivé),
 -- 0 sinon.
+-- Note sur 20, comme à l'école : points obtenus / total des points × 20,
+-- arrondie au dixième (les bonus comptent dans le total).
+create or replace function public.qz_note(p_score numeric) returns numeric
+language sql stable security definer set search_path = public as $$
+  select case when coalesce(sum(points), 0) > 0
+              then round(coalesce(p_score, 0) * 20 / sum(points), 1) else 0 end
+  from qz_questions;
+$$;
+
 create or replace function public.qz_sync_qcm() returns void
 language plpgsql security definer set search_path = public as $$
 begin
   if to_regclass('public.mf_joueurs') is null then return; end if;
   update mf_joueurs j set points_qcm = coalesce((
-    select p.score from qz_participations p, qz_config c
+    select qz_note(p.score) from qz_participations p, qz_config c
     where p.joueur_id = j.id and c.id = 1 and p.fin is not null
       and (not c.controle_requis or p.controle is not null)), 0)
   where j.id in (select joueur_id from qz_participations where joueur_id is not null);
@@ -341,6 +350,7 @@ begin
     'correction_visible', v and c.correction_visible,
     'score_visible', v and c.score_visible,
     'score', case when v and c.score_visible then p.score end,
+    'note', case when v and c.score_visible then qz_note(p.score) end,
     'score_max', case when v and c.score_visible then (select coalesce(sum(points), 0) from qz_questions) end,
     'correction', case when v and c.correction_visible then qz_correction(p.id) end
   );
