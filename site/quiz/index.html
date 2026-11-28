@@ -31,6 +31,10 @@
   .opt:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
   .opt[aria-pressed="true"] { --bc: var(--gold); --fill: var(--gold-soft); color: var(--ink); }
   .opt[aria-pressed="true"] .l { background: linear-gradient(135deg, #f3cf7a, #cf9a2c); color: #241a06; border: none; }
+  /* Choix multiple : cases carrées, la coche n'apparaît qu'une fois cochée. */
+  .opts.multi .opt .l { border-radius: 4px; }
+  .opts.multi .opt .l .ic { opacity: 0; width: 1rem; height: 1rem; vertical-align: 0; }
+  .opts.multi .opt[aria-pressed="true"] .l .ic { opacity: 1; }
   .navq { display: flex; gap: 0.6rem; margin-top: 1.2rem; }
   .navq .btn { flex: 1; text-align: center; }
   #sauv { text-align: center; font-size: 0.78rem; color: var(--muted); margin-top: 0.8rem; min-height: 1.2rem; }
@@ -152,11 +156,13 @@ function vueJeu() {
     h += '<div class="card"><div class="qnum"><span class="eyebrow">Question ' + num + "</span>"
       + '<span class="badge gold">' + pluriel(q.points, "pt") + "</span></div>"
       + '<div class="enonce prewrap" id="e' + q.id + '">' + esc(q.enonce) + "</div>";
-    if (q.type === "qcm") {
-      h += '<div class="opts" role="group" aria-labelledby="e' + q.id + '">';
+    if (q.type === "qcm" || q.type === "multi") {
+      var multi = q.type === "multi", coches = multi ? v.split("|") : [v];
+      if (multi) h += '<p class="small gold" style="margin:-0.4rem 0 0.6rem">Plusieurs réponses possibles : coche toutes les bonnes, et seulement elles.</p>';
+      h += '<div class="opts' + (multi ? " multi" : "") + '" role="group" aria-labelledby="e' + q.id + '">';
       q.options.forEach(function (o, i) {
-        h += '<button type="button" class="opt" aria-pressed="' + (v === o) + '" onclick="App.choisir(' + q.id + "," + i + ', this)">'
-          + '<span class="l">' + String.fromCharCode(65 + i) + "</span><span>" + esc(o) + "</span></button>";
+        h += '<button type="button" class="opt" aria-pressed="' + (coches.indexOf(o) >= 0) + '" onclick="App.choisir(' + q.id + "," + i + ', this)">'
+          + '<span class="l">' + (multi ? icon("check") : String.fromCharCode(65 + i)) + "</span><span>" + esc(o) + "</span></button>";
       });
       h += "</div>";
     } else {
@@ -277,7 +283,7 @@ function vueResultat() {
       + (c.correct ? '<span class="badge ok">' + icon("check") + (e.score_visible ? " +" + pluriel(c.obtenus, "pt") : " Juste") + "</span>"
                    : '<span class="badge bad">' + icon("x") + (e.score_visible ? " 0 pt" : " Faux") + "</span>") + "</div>"
       + '<div class="enonce prewrap">' + esc(c.enonce) + "</div>"
-      + '<div class="rep small">Ta réponse : <b>' + (c.reponse ? esc(c.reponse) : '<span class="muted">sans réponse</span>') + "</b></div>"
+      + '<div class="rep small">Ta réponse : <b>' + (c.reponse ? esc(c.reponse.split("|").join(" + ")) : '<span class="muted">sans réponse</span>') + "</b></div>"
       + (c.correct ? "" : '<div class="rep small">Bonne réponse : <b class="gold">' + esc(c.bonne || "") + "</b></div>")
       + "</div>";
   });
@@ -331,6 +337,15 @@ var App = {
   },
   choisir: function (id, i, el) {
     var q = toutesQuestions().filter(function (x) { return x.id === id; })[0];
+    if (q.type === "multi") {
+      // Cases à cocher : réponse = options cochées, dans l'ordre, séparées par « | ».
+      el.setAttribute("aria-pressed", el.getAttribute("aria-pressed") !== "true");
+      var sel = [];
+      el.parentNode.querySelectorAll(".opt").forEach(function (b, k) { if (b.getAttribute("aria-pressed") === "true") sel.push(q.options[k]); });
+      noter(id, sel.join("|"));
+      planifier(500);
+      return;
+    }
     noter(id, q.options[i]);
     el.parentNode.querySelectorAll(".opt").forEach(function (b) { b.setAttribute("aria-pressed", b === el); });
     envoyer();

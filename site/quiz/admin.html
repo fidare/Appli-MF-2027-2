@@ -107,6 +107,7 @@ function qById(id) { return A.d.questions.filter(function (q) { return q.id === 
 function themeById(id) { return A.d.themes.filter(function (t) { return t.id === id; })[0]; }
 function scoreMax() { return A.d.questions.reduce(function (s, q) { return s + Number(q.points); }, 0); }
 function bonneReponse(q) {
+  if (q.type === "multi") return q.acceptees.join(" + ") || "?";
   return q.type === "qcm" ? [q.options[q.bonne_option] || "?"].concat(q.acceptees).join(" / ") : (q.acceptees[0] || "?");
 }
 
@@ -207,7 +208,7 @@ function carteJoueur(p, max) {
       var r = p.reponses[q.id] || { r: "", auto: false, force: null, ok: false };
       var etat = r.force === true ? "ok" : r.force === false ? "ko" : "au";
       h += '<div class="dq"><div class="q">Q' + (i + 1) + " · " + esc(q.enonce) + "</div>"
-        + '<div class="row sb"><div class="grow"><span class="r">' + (r.r ? esc(r.r) : '<span class="muted">sans réponse</span>') + "</span> "
+        + '<div class="row sb"><div class="grow"><span class="r">' + (r.r ? esc(q.type === "multi" ? r.r.split("|").join(" + ") : r.r) : '<span class="muted">sans réponse</span>') + "</span> "
         + (r.ok ? '<span class="badge ok">' + icon("check") + " " + pluriel(q.points, "pt") + "</span>" : '<span class="badge bad">' + icon("x") + "</span>")
         + (r.force !== null && r.force !== undefined ? '<span class="badge gold">corrigé à la main</span>' : "")
         + (r.ok ? "" : '<div class="small muted">Attendu : ' + esc(bonneReponse(q)) + "</div>") + "</div>"
@@ -287,7 +288,7 @@ function vueQuestions() {
     + '<details class="help" style="margin-top:0.7rem"><summary class="gold" style="cursor:pointer">Format des colonnes</summary>'
     + "<p>Une ligne par question, 6 colonnes (séparées par tabulation, point-virgule ou virgule) :</p>"
     + "<ol><li><b>Thème</b> : une page par thème, dans l'ordre d'apparition. Vide = thème de la ligne précédente.</li>"
-    + "<li><b>Type</b> : <code>QCM</code>, <code>LIBRE</code> ou <code>INTRO</code> (texte d'introduction du thème ; sans thème, introduction du quiz).</li>"
+    + "<li><b>Type</b> : <code>QCM</code> (une option), <code>MULTI</code> (cases à cocher : il faut cocher toutes les bonnes options et seulement elles), <code>LIBRE</code>, <code>EXACTE</code> (réponse libre sans tolérance aux fautes, pour la conjugaison ou l'orthographe) ou <code>INTRO</code> (texte d'introduction du thème ; sans thème, introduction du quiz).</li>"
     + "<li><b>Question</b> (ou le texte d'introduction).</li>"
     + "<li><b>Options</b> (QCM) séparées par <code>|</code>.</li>"
     + "<li><b>Bonne réponse</b> : QCM, le texte de l'option ou son numéro (1, 2…) ; si plusieurs options sont justes, sépare-les par <code>|</code>. LIBRE, toutes les réponses acceptées séparées par <code>|</code>.</li>"
@@ -320,25 +321,32 @@ function vueQuestions() {
   return h;
 }
 
+function typeLib(q) { return q.type === "qcm" ? "QCM" : q.type === "multi" ? "Choix multiple" : q.exacte ? "Libre, réponse exacte" : "Libre"; }
+
 function ficheQuestion(q, n) {
-  var rep = q.type === "qcm"
+  var rep = q.type !== "libre"
     ? q.options.map(function (o, i) { return i === q.bonne_option || q.acceptees.indexOf(o) >= 0 ? '<b class="gold">' + esc(o) + "</b>" : esc(o); }).join(" · ")
     : '<b class="gold">' + esc(q.acceptees.join(" · ")) + "</b>"
       + (q.validees.length ? ' <span class="muted">+ validées : ' + esc(q.validees.join(" · ")) + "</span>" : "");
-  return '<div class="row sb"><span class="eyebrow">Q' + n + " · " + (q.type === "qcm" ? "QCM" : "Libre") + " · " + pluriel(q.points, "pt") + "</span>"
+  return '<div class="row sb"><span class="eyebrow">Q' + n + " · " + typeLib(q) + " · " + pluriel(q.points, "pt") + "</span>"
     + '<span><button class="btn mini dark" onclick="Adm.edit(' + q.id + ')" aria-label="Modifier">' + icon("edit") + "</button>"
     + '<button class="btn mini dark" onclick="Adm.supprQuestion(' + q.id + ')" aria-label="Supprimer">' + icon("trash") + "</button></span></div>"
     + '<div class="t prewrap">' + esc(q.enonce) + "</div><div class=\"small\">" + rep + "</div>";
 }
 
 function formQuestion(q, n) {
-  var h = '<div class="eyebrow">Q' + n + " · " + (q.type === "qcm" ? "QCM" : "Libre") + "</div>"
+  var h = '<div class="eyebrow">Q' + n + " · " + typeLib(q) + "</div>"
     + '<label class="lab">Question</label><textarea class="inp" id="fe" rows="2">' + esc(q.enonce) + "</textarea>";
   if (q.type === "qcm") {
     h += '<label class="lab">Options (une par ligne)</label><textarea class="inp" id="fo" rows="4">' + esc(q.options.join("\n")) + "</textarea>"
       + '<label class="lab">Numéro de la bonne option</label><input class="inp" id="fb" type="number" min="1" value="' + (q.bonne_option + 1) + '">';
+  } else if (q.type === "multi") {
+    h += '<label class="lab">Options (une par ligne)</label><textarea class="inp" id="fo" rows="4">' + esc(q.options.join("\n")) + "</textarea>"
+      + '<label class="lab">Numéros des bonnes options (ex. 1, 2, 4)</label><input class="inp" id="fm" value="'
+      + q.acceptees.map(function (o) { return q.options.indexOf(o) + 1; }).filter(function (x) { return x > 0; }).join(", ") + '">';
   } else {
-    h += '<label class="lab">Réponses acceptées (une par ligne)</label><textarea class="inp" id="fa" rows="4">' + esc(q.acceptees.join("\n")) + "</textarea>";
+    h += '<label class="lab">Réponses acceptées (une par ligne)</label><textarea class="inp" id="fa" rows="4">' + esc(q.acceptees.join("\n")) + "</textarea>"
+      + '<label class="chk"><input type="checkbox" id="fx"' + (q.exacte ? " checked" : "") + "> Réponse exacte : aucune faute tolérée (conjugaison, orthographe)</label>";
   }
   h += '<label class="lab">Points</label><input class="inp" id="fp" inputmode="decimal" value="' + esc(nb(q.points)) + '">'
     + '<button class="btn gold mini" onclick="Adm.majQuestion(' + q.id + ')">Enregistrer et recalculer</button>'
@@ -392,7 +400,8 @@ function analyser(txt) {
     var points = pts ? Number(pts.replace(",", ".")) : 1;
     if (!(points >= 0)) { res.erreurs.push("Ligne " + num + " : points invalides (« " + pts + " »)."); return; }
     var q = { enonce: texte, points: points };
-    if (type === "qcm") {
+    if (type === "qcm" || type === "multi" || type === "choix multiple") {
+      var estMulti = type !== "qcm";
       var options = opt.split("|").map(function (x) { return x.trim(); }).filter(Boolean);
       if (options.length < 2) { res.erreurs.push("Ligne " + num + " : un QCM demande au moins 2 options séparées par |."); return; }
       // Plusieurs bonnes options possibles, séparées par | : la première
@@ -406,14 +415,22 @@ function analyser(txt) {
         else if (bonnes.indexOf(idx) < 0) bonnes.push(idx);
       });
       if (introuvable !== null || !bonnes.length) { res.erreurs.push("Ligne " + num + " : bonne réponse « " + (introuvable || bonne) + " » introuvable dans les options."); return; }
-      q.type = "qcm"; q.options = options; q.bonne_option = bonnes[0];
-      q.acceptees = bonnes.slice(1).map(function (k) { return options[k]; });
-    } else if (type === "libre" || type === "texte" || type === "ouverte" || type === "reponse libre") {
+      if (estMulti) {
+        // Choix multiple : toutes les bonnes options sont à cocher.
+        bonnes.sort(function (x, y) { return x - y; });
+        q.type = "multi"; q.options = options; q.bonne_option = null;
+        q.acceptees = bonnes.map(function (k) { return options[k]; });
+      } else {
+        q.type = "qcm"; q.options = options; q.bonne_option = bonnes[0];
+        q.acceptees = bonnes.slice(1).map(function (k) { return options[k]; });
+      }
+    } else if (type === "libre" || type === "texte" || type === "ouverte" || type === "reponse libre" || type === "exacte" || type === "libre exacte") {
       var acc = bonne.split("|").map(function (x) { return x.trim(); }).filter(Boolean);
       if (!acc.length) { res.erreurs.push("Ligne " + num + " : aucune réponse acceptée."); return; }
       q.type = "libre"; q.options = []; q.bonne_option = null; q.acceptees = acc;
+      q.exacte = type === "exacte" || type === "libre exacte";
     } else {
-      res.erreurs.push("Ligne " + num + " : type « " + c[1] + " » inconnu (QCM, LIBRE ou INTRO).");
+      res.erreurs.push("Ligne " + num + " : type « " + c[1] + " » inconnu (QCM, MULTI, LIBRE, EXACTE ou INTRO).");
       return;
     }
     theme(themeCourant).questions.push(q);
@@ -473,8 +490,8 @@ function tableauExport() {
   });
   var leg = [["Question", "Énoncé", "Type", "Points", "Bonne réponse / acceptées"]];
   qs.forEach(function (q, i) {
-    leg.push(["Q" + (i + 1), q.enonce, q.type === "qcm" ? "QCM" : "Libre", Number(q.points),
-      q.type === "qcm" ? bonneReponse(q) : q.acceptees.concat(q.validees).join(" | ")]);
+    leg.push(["Q" + (i + 1), q.enonce, typeLib(q), Number(q.points),
+      q.type !== "libre" ? bonneReponse(q) : q.acceptees.concat(q.validees).join(" | ")]);
   });
   return { resultats: lignes, questions: leg };
 }
@@ -597,7 +614,13 @@ var Adm = {
     if (!(pts >= 0)) { toast("Points invalides", true); return; }
     p.points = pts;
     function lignes(elId) { return document.getElementById(elId).value.split("\n").map(function (x) { return x.trim(); }).filter(Boolean); }
-    if (q.type === "qcm") {
+    if (q.type === "multi") {
+      p.options = lignes("fo");
+      if (p.options.length < 2) { toast("Au moins 2 options", true); return; }
+      var nums = document.getElementById("fm").value.split(/[^0-9]+/).filter(Boolean).map(Number);
+      if (!nums.length || nums.some(function (k) { return k < 1 || k > p.options.length; })) { toast("Numéros des bonnes options invalides", true); return; }
+      p.acceptees = p.options.filter(function (o, k) { return nums.indexOf(k + 1) >= 0; });
+    } else if (q.type === "qcm") {
       p.options = lignes("fo");
       var b = Number(document.getElementById("fb").value);
       if (p.options.length < 2) { toast("Au moins 2 options", true); return; }
@@ -606,6 +629,7 @@ var Adm = {
     } else {
       p.acceptees = lignes("fa");
       if (!p.acceptees.length) { toast("Au moins une réponse acceptée", true); return; }
+      p.exacte = document.getElementById("fx").checked;
     }
     A.edit = null;
     action(call("qz_admin_maj_question", { p_id: id, p: p }), "Question enregistrée, scores recalculés");

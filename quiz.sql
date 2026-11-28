@@ -57,13 +57,22 @@ create table if not exists public.qz_questions (
   id bigint generated always as identity primary key,
   theme_id bigint not null references public.qz_themes (id) on delete cascade,
   ordre int not null default 0,
-  type text not null check (type in ('qcm', 'libre')),
+  type text not null,                     -- qcm, multi (choix multiple) ou libre
   enonce text not null,
   options text[] not null default '{}',
   bonne_option int,                       -- QCM : index (0 = 1re option)
   acceptees text[] not null default '{}', -- libre : réponses acceptées
   points numeric not null default 1 check (points >= 0)
 );
+
+-- Types de question : qcm (une option), multi (cases à cocher : il faut
+-- cocher exactement les bonnes options, rangées dans « acceptees »), libre.
+-- Réponse exacte (réponse libre) : sans tolérance aux fautes, seuls les
+-- majuscules, accents, ponctuation et espaces sont ignorés. Pour les
+-- questions où une lettre change le sens (conjugaison, accord…).
+alter table public.qz_questions add column if not exists exacte boolean not null default false;
+alter table public.qz_questions drop constraint if exists qz_questions_type_check;
+alter table public.qz_questions add constraint qz_questions_type_check check (type in ('qcm', 'multi', 'libre'));
 
 create table if not exists public.qz_participations (
   id bigint generated always as identity primary key,
@@ -218,10 +227,22 @@ begin
             and public.qz_norm(rep) = public.qz_norm(q.options[q.bonne_option + 1]))
       or exists (select 1 from unnest(q.acceptees) x where public.qz_norm(x) = public.qz_norm(rep));
   end if;
+  -- Choix multiple : réponse = options cochées séparées par « | », juste
+  -- seulement si c'est exactement l'ensemble des bonnes options.
+  if q.type = 'multi' then
+    return (select coalesce(array_agg(distinct public.qz_norm(x) order by public.qz_norm(x)), '{}')
+            from unnest(string_to_array(rep, '|')) x where public.qz_norm(x) <> '')
+         = (select coalesce(array_agg(distinct public.qz_norm(x) order by public.qz_norm(x)), '{}')
+            from unnest(q.acceptees) x where public.qz_norm(x) <> '')
+      and cardinality(q.acceptees) > 0;
+  end if;
   return exists (
     select 1 from unnest(q.acceptees || coalesce((select array_agg(v.reponse) from qz_validations v
                                                   where v.question_id = q.id and v.accepte), '{}')) x
-    where public.qz_match(rep, x)
+    where case when q.exacte
+               then public.qz_norm(rep) = public.qz_norm(x)
+                 or replace(public.qz_norm(rep), ' ', '') = replace(public.qz_norm(x), ' ', '')
+               else public.qz_match(rep, x) end
   );
 end $$;
 
@@ -277,7 +298,7 @@ language sql stable security definer set search_path = public as $$
         'questions', coalesce((
           select jsonb_agg(jsonb_build_object(
             'id', q.id, 'type', q.type, 'enonce', q.enonce,
-            'options', case when q.type = 'qcm' then to_jsonb(q.options) else '[]'::jsonb end,
+            'options', case when q.type <> 'libre' then to_jsonb(q.options) else '[]'::jsonb end,
             'points', q.points) order by q.ordre, q.id)
           from qz_questions q where q.theme_id = t.id), '[]'::jsonb)
       ) order by t.ordre, t.id)
@@ -296,6 +317,7 @@ language sql stable security definer set search_path = public as $$
     'obtenus', case when coalesce(r.force, r.auto_correct, false) then q.points else 0 end,
     'bonne', case when q.type = 'qcm'
                   then concat_ws(' / ', q.options[q.bonne_option + 1], nullif(array_to_string(q.acceptees, ' / '), ''))
+                  when q.type = 'multi' then array_to_string(q.acceptees, ' + ')
                   else q.acceptees[1] end
   ) order by t.ordre, t.id, q.ordre, q.id), '[]'::jsonb)
   from qz_questions q join qz_themes t on t.id = q.theme_id
@@ -457,7 +479,7 @@ begin
     'questions', coalesce((select jsonb_agg(jsonb_build_object(
                  'id', q.id, 'theme_id', q.theme_id, 'type', q.type, 'enonce', q.enonce,
                  'options', to_jsonb(q.options), 'bonne_option', q.bonne_option,
-                 'acceptees', to_jsonb(q.acceptees), 'points', q.points,
+                 'acceptees', to_jsonb(q.acceptees), 'points', q.points, 'exacte', q.exacte,
                  'validees', coalesce((select jsonb_agg(v.reponse order by v.id) from qz_validations v
                                        where v.question_id = q.id and v.accepte), '[]'::jsonb))
                order by t.ordre, t.id, q.ordre, q.id)
@@ -619,12 +641,13 @@ begin
     select coalesce(max(ordre), 0) into v_ordre from qz_questions where theme_id = v_tid;
     for qu in select value from jsonb_array_elements(coalesce(th->'questions', '[]'::jsonb)) loop
       v_ordre := v_ordre + 1;
-      insert into qz_questions (theme_id, ordre, type, enonce, options, bonne_option, acceptees, points)
+      insert into qz_questions (theme_id, ordre, type, enonce, options, bonne_option, acceptees, points, exacte)
       values (v_tid, v_ordre, qu->>'type', qu->>'enonce',
               coalesce(array(select jsonb_array_elements_text(qu->'options')), '{}'),
               (qu->>'bonne_option')::int,
               coalesce(array(select jsonb_array_elements_text(qu->'acceptees')), '{}'),
-              coalesce((qu->>'points')::numeric, 1));
+              coalesce((qu->>'points')::numeric, 1),
+              coalesce((qu->>'exacte')::boolean, false));
       v_n := v_n + 1;
     end loop;
     v_tid := null;
@@ -643,7 +666,8 @@ begin
     options = coalesce(array(select jsonb_array_elements_text(p->'options')), options),
     bonne_option = case when p ? 'bonne_option' then (p->>'bonne_option')::int else bonne_option end,
     acceptees = coalesce(array(select jsonb_array_elements_text(p->'acceptees')), acceptees),
-    points = coalesce((p->>'points')::numeric, points)
+    points = coalesce((p->>'points')::numeric, points),
+    exacte = coalesce((p->>'exacte')::boolean, exacte)
   where id = p_id;
   perform qz_recalc_question(p_id);
 end $$;
