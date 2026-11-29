@@ -108,6 +108,8 @@ function themeById(id) { return A.d.themes.filter(function (t) { return t.id ===
 function scoreMax() { return A.d.questions.reduce(function (s, q) { return s + Number(q.points); }, 0); }
 // Note sur 20, même calcul que le serveur (qz_note) : arrondie au dixième.
 function note20(score) { var m = scoreMax(); return m > 0 ? Math.round(Number(score) * 200 / m) / 10 : 0; }
+// Poids d'une question dans la note sur 20 (au centième).
+function sur20(points) { var m = scoreMax(); return m > 0 ? Math.round(Number(points) * 2000 / m) / 100 : 0; }
 function bonneReponse(q) {
   if (q.type === "multi") return q.acceptees.join(" + ") || "?";
   return q.type === "qcm" ? [q.options[q.bonne_option] || "?"].concat(q.acceptees).join(" / ") : (q.acceptees[0] || "?");
@@ -212,7 +214,7 @@ function carteJoueur(p, max) {
       var etat = r.force === true ? "ok" : r.force === false ? "ko" : "au";
       h += '<div class="dq"><div class="q">Q' + (i + 1) + " · " + esc(q.enonce) + "</div>"
         + '<div class="row sb"><div class="grow"><span class="r">' + (r.r ? esc(q.type === "multi" ? r.r.split("|").join(" + ") : r.r) : '<span class="muted">sans réponse</span>') + "</span> "
-        + (r.ok ? '<span class="badge ok">' + icon("check") + " " + pluriel(q.points, "pt") + "</span>" : '<span class="badge bad">' + icon("x") + "</span>")
+        + (r.ok ? '<span class="badge ok">' + icon("check") + " " + pluriel(q.points, "pt") + " · " + nb(sur20(q.points)) + " / 20</span>" : '<span class="badge bad">' + icon("x") + "</span>")
         + (r.force !== null && r.force !== undefined ? '<span class="badge gold">corrigé à la main</span>' : "")
         + (r.ok ? "" : '<div class="small muted">Attendu : ' + esc(bonneReponse(q)) + "</div>") + "</div>"
         + '<div class="seg">'
@@ -331,7 +333,7 @@ function ficheQuestion(q, n) {
     ? q.options.map(function (o, i) { return i === q.bonne_option || q.acceptees.indexOf(o) >= 0 ? '<b class="gold">' + esc(o) + "</b>" : esc(o); }).join(" · ")
     : '<b class="gold">' + esc(q.acceptees.join(" · ")) + "</b>"
       + (q.validees.length ? ' <span class="muted">+ validées : ' + esc(q.validees.join(" · ")) + "</span>" : "");
-  return '<div class="row sb"><span class="eyebrow">Q' + n + " · " + typeLib(q) + " · " + pluriel(q.points, "pt") + "</span>"
+  return '<div class="row sb"><span class="eyebrow">Q' + n + " · " + typeLib(q) + " · " + pluriel(q.points, "pt") + " (" + nb(sur20(q.points)) + " / 20)</span>"
     + '<span><button class="btn mini dark" onclick="Adm.edit(' + q.id + ')" aria-label="Modifier">' + icon("edit") + "</button>"
     + '<button class="btn mini dark" onclick="Adm.supprQuestion(' + q.id + ')" aria-label="Supprimer">' + icon("trash") + "</button></span></div>"
     + '<div class="t prewrap">' + esc(q.enonce) + "</div><div class=\"small\">" + rep + "</div>";
