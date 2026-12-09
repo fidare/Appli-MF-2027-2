@@ -91,6 +91,9 @@ Dernière mise à jour : 29/07/2026
   Le Figaro pour Tahiti, 16/11/2026) en photo principale + photo en
   pied, anciennes photos conservées ensuite. Sans effet sur les
   pronostics.
+- `candidates-maillot.sql` : photos officielles en maillot (programme-tv.net,
+  23/11/2026) en 2e et 3e photos, après le portrait. Tahiti : pas de photo
+  individuelle publiée. Sans effet sur les pronostics.
 - Ensuite : Régie → phase « Sélection des 15 » et distribuer l'URL + les PIN
 
 ## Notes techniques
