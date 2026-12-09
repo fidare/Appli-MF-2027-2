@@ -3,7 +3,7 @@
 -- Sources : ici.fr et CNews (âge, métier, photos Instagram des
 -- comités), Wikipédia (taille). Photo principale : portrait officiel
 -- (programme-tv.net et Le Figaro pour Tahiti, 16/11/2026), puis les
--- photos en maillot (programme-tv.net, 23/11/2026, sauf Tahiti). Photos hébergées sur le site
+-- photos en maillot (programme-tv.net, 23/11/2026 ; Tahiti fournie à part). Photos hébergées sur le site
 -- (site/miss/candidates/). Poids et mensurations non publiés.
 --
 -- À coller dans Supabase → SQL Editor → Run.
@@ -138,5 +138,5 @@ insert into public.mf_candidates (nom, region, age, taille, profession, photo_ur
    'naila.parotte_officiel'),
   ('Leia Diard', 'Tahiti', 22, '1,72 m', 'Professeure de danse polynésienne (licence AES)',
    'https://fidare.github.io/Appli-MF-2027-2/miss/candidates/tahiti-portrait.jpg',
-   array['https://fidare.github.io/Appli-MF-2027-2/miss/candidates/tahiti-pied.jpg', 'https://fidare.github.io/Appli-MF-2027-2/miss/candidates/tahiti-1.jpg', 'https://fidare.github.io/Appli-MF-2027-2/miss/candidates/tahiti-2.jpg']::text[],
+   array['https://fidare.github.io/Appli-MF-2027-2/miss/candidates/tahiti-maillot.jpg', 'https://fidare.github.io/Appli-MF-2027-2/miss/candidates/tahiti-pied.jpg', 'https://fidare.github.io/Appli-MF-2027-2/miss/candidates/tahiti-1.jpg', 'https://fidare.github.io/Appli-MF-2027-2/miss/candidates/tahiti-2.jpg']::text[],
    'leiadiard_off');

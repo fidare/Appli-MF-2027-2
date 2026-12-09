@@ -1,7 +1,7 @@
 -- ============================================================
 -- Photos officielles en maillot de bain (programme-tv.net, 23/11/2026)
 -- en 2e et 3e photos de chaque Miss, juste après le portrait.
--- Tahiti : pas de photo individuelle publiée, photos inchangées.
+-- Tahiti : une seule photo en maillot (fournie à part).
 -- Sans effet sur les pronostics. Réexécutable sans risque.
 -- À coller dans Supabase → SQL Editor → Run.
 -- ============================================================
@@ -96,5 +96,8 @@ update public.mf_candidates set
 update public.mf_candidates set
   photos = array['https://fidare.github.io/Appli-MF-2027-2/miss/candidates/saint-martin-et-saint-barthelemy-maillot.jpg', 'https://fidare.github.io/Appli-MF-2027-2/miss/candidates/saint-martin-et-saint-barthelemy-maillot-pied.jpg']::text[] || array_remove(array_remove(coalesce(photos, '{}'), 'https://fidare.github.io/Appli-MF-2027-2/miss/candidates/saint-martin-et-saint-barthelemy-maillot.jpg'), 'https://fidare.github.io/Appli-MF-2027-2/miss/candidates/saint-martin-et-saint-barthelemy-maillot-pied.jpg')
   where region = 'Saint-Martin et Saint-Barthélemy';
+update public.mf_candidates set
+  photos = array['https://fidare.github.io/Appli-MF-2027-2/miss/candidates/tahiti-maillot.jpg']::text[] || array_remove(coalesce(photos, '{}'), 'https://fidare.github.io/Appli-MF-2027-2/miss/candidates/tahiti-maillot.jpg')
+  where region = 'Tahiti';
 
 select count(*) filter (where photos[1] like '%-maillot.jpg') as avec_maillot, count(*) as miss from public.mf_candidates;
